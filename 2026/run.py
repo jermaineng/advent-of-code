@@ -22,24 +22,25 @@ import importlib.util
 import textwrap
 import time
 from pathlib import Path
+from types import ModuleType
 
 YEAR_DIR = Path(__file__).parent
 
 
-def load_module(path: Path):
+def load_module(path: Path) -> ModuleType:
     spec = importlib.util.spec_from_file_location(path.stem, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-def check(answer, expected) -> str:
+def check(answer: object, expected: object) -> str:
     if expected is None:
         return ""
     return "  (correct)" if answer == expected else f"  (WRONG, expected {expected})"
 
 
-def run(solution, label: str, data: str, expected: list | None = None) -> None:
+def run(solution: ModuleType, label: str, data: str, expected: list | None = None) -> None:
     """Run each part on data. For examples (expected given), only run parts that have an answer."""
     print(f"[{label}]")
     for name, want in zip(("part1", "part2"), expected or (None, None)):

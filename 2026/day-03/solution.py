@@ -1,4 +1,4 @@
-def find_hashes(input: str) -> list[tuple[int, int]]:
+def find_hashes(input):
     grid = input.splitlines()
     rows, cols = len(grid), len(grid[0])
 
@@ -11,7 +11,7 @@ def find_hashes(input: str) -> list[tuple[int, int]]:
     return pos
 
 
-def part1(input: str):
+def part1(input):
     pos = find_hashes(input)
     hashes = set(pos)
 
@@ -30,7 +30,7 @@ def part1(input: str):
     return count
 
 
-def part2(input: str):
+def part2(input):
     pos = find_hashes(input)
     hashes = set(pos)
 

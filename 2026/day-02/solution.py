@@ -1,7 +1,7 @@
 POS = {"r": 1, "o": 2, "y": 3, "g": 4, "b": 5, "v": 6}
 REARRANGED = "rvbgyo"
 
-def find_dist(s: str):
+def find_dist(s):
     dist = 0
     prev = "r"
     for c in s:
@@ -15,9 +15,9 @@ def find_dist(s: str):
     return dist
 
 
-def part1(input: str):
+def part1(input):
     return find_dist(input)
 
 
-def part2(input: str):
+def part2(input):
     return find_dist(sorted(input, key=REARRANGED.index))
